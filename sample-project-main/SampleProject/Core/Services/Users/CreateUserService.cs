@@ -4,6 +4,8 @@ using BusinessEntities;
 using Common;
 using Core.Factories;
 using Data.Repositories;
+using Raven.Abstractions.Data;
+using Core.Exceptions;
 
 namespace Core.Services.Users
 {
@@ -23,6 +25,14 @@ namespace Core.Services.Users
 
         public User Create(Guid id, string name, string email, UserTypes type, decimal? annualSalary, IEnumerable<string> tags)
         {
+            // check if provided id already exists
+            var userExists = _userRepository.Get(id);
+
+            if (userExists != null)
+            {
+                throw new UserAlreadyExistsException(id);
+            }
+
             var user = _userFactory.Create(id);
             _updateUserService.Update(user, name, email, type, annualSalary, tags);
             _userRepository.Save(user);
