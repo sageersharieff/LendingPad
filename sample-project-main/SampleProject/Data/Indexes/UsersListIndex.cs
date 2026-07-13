@@ -11,13 +11,15 @@ namespace Data.Indexes
         {
             Map = users => from user in users
                            select new
-                                  {
-                                      user.Name,
-                                      user.Email,
-                                      user.Type
-                                  };
+                           {
+                               Type = user.Type,
+                               Name = user.Name,
+                               Email = user.Email,
+                               Tags = user.Tags
+                           };
 
             Index(x => x.Type, FieldIndexing.NotAnalyzed);
+
         }
     }
 }

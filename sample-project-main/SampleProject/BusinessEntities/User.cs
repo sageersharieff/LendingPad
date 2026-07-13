@@ -62,7 +62,7 @@ namespace BusinessEntities
         {
             if (string.IsNullOrEmpty(email))
             {
-                // SAS: Email is not provided
+                // Changed Name to Email
                 throw new ArgumentNullException("Email was not provided.");
             }
             _email = email;
@@ -78,9 +78,9 @@ namespace BusinessEntities
             _email = _name;
         }
 
-        public void SetMonthlySalary(decimal? monthlySalary)
+        public void SetMonthlySalary(decimal monthlySalary)
         {
-            _monthlySalary = monthlySalary;
+            _monthlySalary = Math.Round(monthlySalary, 2);
         }
 
         public void SetTags(IEnumerable<string> tags)

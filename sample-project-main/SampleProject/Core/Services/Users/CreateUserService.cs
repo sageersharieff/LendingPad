@@ -5,7 +5,7 @@ using Common;
 using Core.Factories;
 using Data.Repositories;
 using Raven.Abstractions.Data;
-using Core.Exceptions;
+using Core.CustomExceptions;
 
 namespace Core.Services.Users
 {
@@ -30,7 +30,12 @@ namespace Core.Services.Users
 
             if (userExists != null)
             {
-                throw new UserAlreadyExistsException(id);
+                throw new ArgumentOutOfRangeException(nameof(id), "User with the supplied Id already exists.");
+            }
+
+            if (!annualSalary.HasValue || annualSalary is null)
+            {
+                throw new ArgumentNullException(nameof(annualSalary), "Annual salary is required.");
             }
 
             var user = _userFactory.Create(id);
