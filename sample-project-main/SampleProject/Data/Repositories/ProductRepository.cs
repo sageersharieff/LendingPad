@@ -2,11 +2,8 @@
 using Common;
 using Data.Indexes;
 using Raven.Client;
-using Raven.Client.Document;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace Data.Repositories
 {
@@ -15,20 +12,24 @@ namespace Data.Repositories
     {
         private readonly IDocumentSession _documentSession;
 
-        private readonly IProductRepository _productRepository;
-        public ProductRepository(IDocumentSession documentSession, IProductRepository productRepository) : base(documentSession) 
+        public ProductRepository(IDocumentSession documentSession) : base(documentSession)
         {
             _documentSession = documentSession;
-            _productRepository = productRepository;
         }
 
-        public IEnumerable<Product> Get(string name = null, string description = null, decimal price)
+        public IEnumerable<Product> Get(string name = null, string description = null, decimal? price = null)
         {
             var query = _documentSession.Advanced.DocumentQuery<Product, ProductsListIndex>();
 
             var hasFirstParameter = false;
 
             if (name != null)
+            {
+                query = query.Where($"Name:*{name}*");
+                hasFirstParameter = true;
+            }
+
+            if (description != null)
             {
                 if (hasFirstParameter)
                 {
@@ -38,7 +39,7 @@ namespace Data.Repositories
                 {
                     hasFirstParameter = true;
                 }
-                query = query.Where($"Name:*{name}*");
+                query = query.Where($"Description:*{description}*");
             }
 
             if (price != null)
@@ -47,46 +48,29 @@ namespace Data.Repositories
                 {
                     query = query.AndAlso();
                 }
-                query = query.WhereEquals("Price", price);
+                query = query.WhereEquals("Price", price.Value);
             }
 
             return query.ToList();
         }
 
-        public IEnumerable<Product> GetProductById(int id)
-        {
-            var product = _productRepository
-            .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id);
-
-            if (product == null)
-            {
-                return Enumerable.Empty<Product>();
-            }
-
-            return product;
-        }
-
-        public void DeleteProductById(int id)
-        {
-            var product = _productRepository
-            .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id);
-
-            if (product != null)
-            {
-                _productRepository.Delete(product);
-            }
-        }
-
-        public void DeleteAllProducts()
-        {
-            base.DeleteAll<ProductsListIndex>();
-        }
-
         public IEnumerable<Product> GetProductsByFilter(string filterBy)
         {
+            if (string.IsNullOrWhiteSpace(filterBy))
+            {
+                return new List<Product>();
+            }
 
+            var query = _documentSession.Advanced.DocumentQuery<Product, ProductsListIndex>();
+
+            query = query.Where($"Name:*{filterBy}*").OrElse().Where($"Description:*{filterBy}*");
+
+            return query.ToList();
+        }
+
+        public void DeleteAll()
+        {
+            base.DeleteAll<ProductsListIndex>();
         }
     }
 }

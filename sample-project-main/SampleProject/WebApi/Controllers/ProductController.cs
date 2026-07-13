@@ -1,13 +1,10 @@
-using BusinessEntities;
 using Core.Services.Products;
 using Data.Repositories;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
-using System.Xml.Linq;
 using WebApi.Models.Products;
 
 namespace WebApi.Controllers
@@ -23,10 +20,10 @@ namespace WebApi.Controllers
         private readonly IProductRepository _productRepository;
 
         public ProductController(
-            ICreateProductService createProductService, 
-            IDeleteProductService deleteProductService, 
-            IGetProductService getProductService, 
-            IUpdateProductService updateProductService, 
+            ICreateProductService createProductService,
+            IDeleteProductService deleteProductService,
+            IGetProductService getProductService,
+            IUpdateProductService updateProductService,
             IProductRepository productRepository)
         {
             _createProductService = createProductService;
@@ -40,6 +37,11 @@ namespace WebApi.Controllers
         [HttpPost]
         public HttpResponseMessage CreateProduct(Guid productId, [FromBody] ProductModel model)
         {
+            if (model == null)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Request body is required.");
+            }
+
             var product = _createProductService.Create(productId, model.Name, model.Description, model.Price);
             return Found(new ProductData(product));
         }
@@ -48,6 +50,11 @@ namespace WebApi.Controllers
         [HttpPost]
         public HttpResponseMessage UpdateProduct(Guid productId, [FromBody] ProductModel model)
         {
+            if (model == null)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Request body is required.");
+            }
+
             var product = _getProductService.GetProduct(productId);
 
             if (product == null)
@@ -83,13 +90,13 @@ namespace WebApi.Controllers
 
         [Route("list")]
         [HttpGet]
-        public HttpResponseMessage GetProducts(int skip, int take, UserTypes? type = null, string name = null, string description = null, decimal price)
+        public HttpResponseMessage GetProducts(int skip, int take, string name = null, string description = null, decimal? price = null)
         {
-            var Products = _getProductService.GetProducts(type, name, description, price)
+            var products = _getProductService.GetProducts(name, description, price)
                                        .Skip(skip).Take(take)
                                        .Select(q => new ProductData(q))
                                        .ToList();
-            return Found(Products);
+            return Found(products);
         }
 
         [Route("clear")]
@@ -100,18 +107,20 @@ namespace WebApi.Controllers
             return Found();
         }
 
-        [Route("list/filter=filterby")]
+        [Route("list/filter")]
         [HttpGet]
-        public HttpResponseMessage GetProductsByFilter(string filterby)
+        public HttpResponseMessage GetProductsByFilter(string filterBy)
         {
-            if (string.IsNullOrWhiteSpace(filterby))
+            if (string.IsNullOrWhiteSpace(filterBy))
             {
                 return Request.CreateErrorResponse(HttpStatusCode.BadRequest, "Filter cannot be empty.");
             }
 
             try
             {
-                var matchingProducts = _productRepository.GetProductsByFilter("product");
+                var matchingProducts = _productRepository.GetProductsByFilter(filterBy)
+                                                           .Select(q => new ProductData(q))
+                                                           .ToList();
 
                 return Request.CreateResponse(HttpStatusCode.OK, matchingProducts);
             }
@@ -119,7 +128,6 @@ namespace WebApi.Controllers
             {
                 return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
-
         }
     }
 }

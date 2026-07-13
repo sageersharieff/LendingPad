@@ -13,9 +13,7 @@ namespace WebApi.Models.Products
         }
 
         public string Name { get; set; }
-        public string Email { get; set; }
-        public EnumData Type { get; set; }
-        public decimal? MonthlySalary { get; set; }
-        public int Age { get; set; }
+        public string Description { get; set; }
+        public decimal Price { get; set; }
     }
 }

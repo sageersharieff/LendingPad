@@ -6,17 +6,9 @@ namespace BusinessEntities
 {
     public class Product : IdObject
     {
-        private readonly List<Product> _products = new List<Product>();
-        private int _id;
         private string _name;
         private string _description;
         private decimal _price;
-
-        public int Id
-        {
-            get => _id;
-            private set => _id = value;
-        }
 
         public string Name
         {
