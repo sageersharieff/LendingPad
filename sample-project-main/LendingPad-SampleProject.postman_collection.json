@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "26c5397e-2163-4643-ae23-13c5eb581e25",
+		"_postman_id": "cd2fd2b0-4c86-4de4-bcba-05b65fca14d6",
 		"name": "LendingPad-SampleProject",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "30292534"
+		"_exporter_id": "24492478"
 	},
 	"item": [
 		{
@@ -31,12 +31,29 @@
 				},
 				{
 					"name": "Create User - John",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"strictSSL": true,
+						"followOriginalHttpMethod": true
+					},
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"John Smith\",\r\n    \"email\": \"mark@companya.com\",\r\n    \"type\": 2,\r\n    \"age\": 27,\r\n    \"annualSalary\": 72000,\r\n    \"tags\": [\"A\", \"C\", \"D\"]\r\n}",
+							"raw": "{\r\n    \"name\": \"Joh Smith\",\r\n    \"email\": \"jsmith@companya.com\",\r\n    \"type\": 2,\r\n    \"age\": 22,\r\n    \"annualSalary\": 78000,\r\n    \"tags\": [\"A\", \"C\", \"D\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -61,6 +78,19 @@
 				},
 				{
 					"name": "Create User - Mark",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -91,6 +121,19 @@
 				},
 				{
 					"name": "Create User - Andy",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -278,11 +321,353 @@
 			"item": [
 				{
 					"name": "Products",
-					"item": []
+					"item": [
+						{
+							"name": "Create Product",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Laptop)\",\r\n    \"description\": \"Very nice and powerful laptop.)\",\r\n    \"price\": 1500\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/products/a1b2c3d4-e5f6-47a8-9b0c-222e434a3234/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"a1b2c3d4-e5f6-47a8-9b0c-222e434a3234",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Another Product",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Hard drive)\",\r\n    \"description\": \"2 TB hard drive)\",\r\n    \"price\": 200\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/products/a1b2c3d4-e5f6-47a8-9b55-222e434a326c/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"a1b2c3d4-e5f6-47a8-9b55-222e434a326c",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create with Existing Id",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Memory)\",\r\n    \"description\": \"10TB memory.)\",\r\n    \"price\": 500\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/products/a1b2c3d4-e5f6-47a8-9b0c-222e434a3234/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"a1b2c3d4-e5f6-47a8-9b0c-222e434a3234",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Product with Specific Id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:49834/products/a1b2c3d4-e5f6-47a8-9b0c-222e434a3234",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"a1b2c3d4-e5f6-47a8-9b0c-222e434a3234"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get all Products",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:49834/products/list?skip=0&take=20",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"list"
+									],
+									"query": [
+										{
+											"key": "skip",
+											"value": "0"
+										},
+										{
+											"key": "take",
+											"value": "20"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update a Product",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Laptop Updated)\",\r\n    \"description\": \"Very nice and powerful laptop.)\",\r\n    \"price\": 1500.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/products/a1b2c3d4-e5f6-47a8-9b0c-222e434a3234/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"a1b2c3d4-e5f6-47a8-9b0c-222e434a3234",
+										"update"
+									]
+								}
+							},
+							"response": []
+						}
+					]
 				},
 				{
 					"name": "Orders",
-					"item": []
+					"item": [
+						{
+							"name": "Create Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"userId\": \"1422740e-6426-4c46-8445-3f5274a62424\",\r\n    \"items\": [\r\n        { \"productId\": \"a1b2c3d4-e5f6-47a8-9b0c-222e434a326c\", \"quantity\": 2 }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/orders/b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c7d/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"orders",
+										"b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c7d",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Another Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"userId\": \"1422740e-6426-4c46-8445-3f5274a62424\",\r\n    \"items\": [\r\n        { \"productId\": \"a1b2c3d4-e5f6-47a8-9b0c-222e434a326c\", \"quantity\": 2 }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/orders/b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c8c/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"orders",
+										"b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c8c",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Order with Existing Id",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"userId\": \"1422740e-6426-4c46-8445-3f5274a62424\",\r\n    \"items\": [\r\n        { \"productId\": \"a1b2c3d4-e5f6-47a8-9b0c-222e434a326c\", \"quantity\": 10 }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/products/a1b2c3d4-e5f6-47a8-9b0c-222e434a3234/create",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"products",
+										"a1b2c3d4-e5f6-47a8-9b0c-222e434a3234",
+										"create"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Order with Specific Id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:49834/orders/b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c7d",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"orders",
+										"b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c7d"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get all Orders",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:49834/orders/list?skip=0&take=10",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"orders",
+										"list"
+									],
+									"query": [
+										{
+											"key": "skip",
+											"value": "0"
+										},
+										{
+											"key": "take",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update an Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"userId\": \"1422740e-6426-4c46-8445-3f5274a62424\",\r\n    \"items\": [\r\n        { \"productId\": \"a1b2c3d4-e5f6-47a8-9b0c-222e434a326c\", \"quantity\": 10 }\r\n    ]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:49834/orders/b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c7d/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "49834",
+									"path": [
+										"orders",
+										"b2c3d4e5-f6a7-48b9-8c0d-2e3f4a5b6c7d",
+										"update"
+									]
+								}
+							},
+							"response": []
+						}
+					]
 				}
 			]
 		}

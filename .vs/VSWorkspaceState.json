@@ -2,8 +2,8 @@
   "ExpandedNodes": [
     "",
     "\\sample-project-main",
-    "\\sample-project-main\\SampleProject"
+    "\\sample-project-main\\SampleProject\\Core"
   ],
-  "SelectedNode": "\\sample-project-main\\SampleProject\\SampleProject.sln",
+  "SelectedNode": "\\sample-project-main\\LendingPad-SampleProject.postman_collection.json",
   "PreviewInSolutionExplorer": false
 }
